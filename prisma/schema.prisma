@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model MediaItem {
+  id            Int       @id @default(autoincrement())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  title         String
+  type          MediaType
+  status        Status    @default(PLANNED)
+  totalSeasons  Int?
+  totalEpisodes Int?
+  season        Int?
+  episode       Int?
+  currentHour   Int?      // <-- nieuw: uur
+  currentMinute Int?      // <-- nieuw: minuut
+  notes         String?
+}
+
+
+enum MediaType {
+  MOVIE
+  SHOW
+}
+
+enum Status {
+  PLANNED
+  WATCHING
+  COMPLETED
+}
